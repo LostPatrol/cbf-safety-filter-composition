@@ -1,0 +1,12 @@
+# Citation metadata for the public research snapshot.
+cff-version: 1.2.0
+message: "If you use this research artifact, please cite this version."
+title: "Stability under Composition of CBF Safety Filters"
+authors:
+  - family-names: "LostPatrol"
+    website: "https://github.com/LostPatrol"
+version: 0.1.0
+date-released: "2026-11-28"
+license: MIT
+repository-code: "https://github.com/LostPatrol/cbf-safety-filter-composition"
+url: "https://github.com/LostPatrol/cbf-safety-filter-composition/releases/tag/v0.1.0"
