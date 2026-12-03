@@ -7,4 +7,4 @@ This project asks whether stability under every small subfamily of affine CBF co
 - Breeden and Panagou study joint feasibility under control bounds. The question here concerns closed-loop stability for constrained families. [Original preprint](https://arxiv.org/abs/2210.01354)
 - Chen, Mestres, Cortés, and Dall'Anese study invariance of equilibria and their stability under changes of barrier representation. The working comparisons here concern global attractors. [Original preprint](https://arxiv.org/abs/2409.06808)
 
-Machine-readable citations are in [references.bib](references.bib).
+Machine-readable citations are in [references.bib](manuscript/paper_a_references.bib).

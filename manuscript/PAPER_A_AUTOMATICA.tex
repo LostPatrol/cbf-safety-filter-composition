@@ -1,0 +1,234 @@
+% Automatica Regular Paper. See PAPER_A_PROOFS.tex and the reproducibility guide.
+\documentclass[twocolumn,amsthm,nameyear]{autart}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[round,authoryear]{natbib}
+\usepackage{url}
+\graphicspath{{../results/paper_a/}}
+\ifdefined\pdfinfo
+ \pdfinfo{/Title (Sharp Stability Composition Orders for Control Barrier Function Safety Filters)}
+\fi
+
+\begin{document}
+\begin{frontmatter}
+\title{Sharp Stability Composition Orders for Control Barrier Function Safety Filters}
+% Add confirmed author and affiliation metadata here.
+\begin{abstract}
+How many constraints must be tested together to infer stability of a control barrier function safety filter? For gradient-matched velocity projections, global asymptotic stability on the target component is equivalent to the absence of a nonzero state whose energy gradient lies on the boundary of its active normal cone. This yields the exact composition order \(\min\{r,n-1\}\), where \(r\) bounds the boundary normal rank in dimension \(n\). General filters have no finite order. A fixed planar plant with scalar bounded input admits families of distinct disks for which every proper subfilter is globally exponentially stable while the full filter sustains an attracting interior orbit. This persists with uniform derivative bounds and arbitrarily small smooth interior changes from stable representations. A scale-invariant radial residual identifies when exponential decay with unit prefactor composes and yields a positive stability radius about the canonical quadratic disks.
+\end{abstract}
+\begin{keyword}
+Control barrier functions, safety filters, stability composition, active normal cones, periodic orbits.
+\end{keyword}
+\end{frontmatter}
+\thispagestyle{plain}
+
+\section{Introduction}
+
+Control barrier function (CBF) filters project a nominal command onto inputs that preserve a safe set \citep{ames2017}. When several safety requirements apply to one plant, a common feasible input guarantees invariance of the intersection \citep{breeden2023,isaly2024}. Invariance determines where a solution can go. Its limit can depend on how the active inequalities reshape the nominal feedback. We ask what stability information about subfamilies of inequalities determines the full filter's convergence.
+
+The theory of CBF-induced equilibria explains how a safety boundary can introduce a stationary point and how its local stability depends on the plant and on the barrier geometry \citep{tan2024,reis2026,reis2025unified}. Parameterized active-set analyses further describe local changes and folds of equilibrium branches \citep{zeng2026active}. For linear plants with affine barriers, active-set spectra and common quadratic conditions give stability certificates \citep{mestres2026affine,mousavi2026}. Those modes are pieces of one feedback law. Here a subfilter is a separate autonomous system, formed by retaining a subset of the barriers and evaluated on the safe domain of that subset.
+
+Periodic and unbounded motions have also been studied for CBF-filtered plants \citep{mestres2026,kiss2026}. The barrier representation can preserve equilibrium and boundary dynamics while changing global attraction. In particular, \citet{chen2026} establish local invariance results and illustrate changes in basin size. Interior values and gradients at finitely many states can be modified while preserving a represented safe set \citep{lin2026degree}. We establish a global change of attractor under arbitrarily small smooth perturbations of a sequence of representations with an exact common boundary normalization.
+
+The finite-order result derives from the geometry of the cone at a zero-velocity optimizer. An equilibrium with energy gradient strictly inside that cone is an isolated energy minimum. Its basin is open, so a target component that contains an additional attractor must also contain an equilibrium of another kind. At such an equilibrium a supporting direction of the cone restricts stationarity to a lower-dimensional face. This gives an exact static criterion and a dimension-dependent, sharp test order.
+
+The general result uses a scalar control that changes radial speed in a rotating planar plant. Small angular intervals make distinct constraints act at different times. The maximum of their radial lower bounds accumulates enough over a turn to sustain an attracting periodic orbit. Deleting any row restores global convergence. A scale-invariant residual shows why this mechanism can persist under absolute derivative bounds and when a positive radial rate excludes it. Ordinary spherical obstacles illustrate the finite theory through a separate almost-global convergence result.
+
+\section{Stability of subfilters}
+\label{sec:setup}
+
+Consider \(\dot p=f(p)+G(p)u\), with state \(p\in\mathbb R^n\), nominal input \(v(p)\), and a closed convex input set \(U\). A finite family has barriers \(h_i\), gains \(k_i>0\), and \(h_i(0)>0\). Write \(C_I=\{p:h_i(p)\ge0,\ i\in I\}\) for the safe set of \(I\subseteq [m]\), where \([m]=\{1,\ldots,m\}\) and \(C_\varnothing=\mathbb R^n\). The subfilter projects \(v(p)\) onto \(U\) subject to
+\begin{equation}
+ \nabla h_i(p)^T(f(p)+G(p)u)+k_i h_i(p)\ge0,\quad i\in I.
+ \label{eq:qp}
+\end{equation}
+The Euclidean projection is used unless a metric is specified. Strict feasibility requires an input in \(\operatorname{int}U\) satisfying the included inequalities strictly. We also assume local Lipschitz well-posedness on neighborhoods of the relevant safe states. These are separate requirements for parametric QPs \citep{mestres2025regularity}. The differential inequalities give \(h_i(p(t))\ge e^{-k_i t}h_i(p(0))\) on trajectories, so \(C_I\) is forward invariant and a positive barrier stays positive at finite time. Forward completeness follows below from a proper energy or a compact domain.
+
+GAS means Lyapunov stability and convergence from the stated invariant domain. GES requires \(\|p(t)\|\le M e^{-\lambda t}\|p(0)\|\) with uniform \(M\ge1\) and \(\lambda>0\). AGAS means Lyapunov stability and convergence from the domain outside an ambient Lebesgue-null set. The composition order for GAS or GES is the least \(q\ge0\) such that testing that property for every \(|I|\le q\) on its entire \(C_I\) implies it for the full filter on the domain in question. The order is infinite if no \(q\) works for every family in the class.
+
+\begin{prop}[Pointwise support]\label{prop:pointwise}
+At a fixed state, if the full QP has a minimizer and the control normals of its affine safety inequalities have rank \(s\), some subfamily of at most \(s\) rows yields the same minimizer. A common pointwise Lyapunov inequality thus transfers from those small subfilters to the full filter at every tested state.
+\end{prop}
+\begin{proof}
+Project the convex set of inputs in \(U\) with objective below the full optimal value onto the span of the safety normals. This projected set and the projected halfspaces have empty total intersection. If the first set is empty, the empty support suffices. Otherwise finite convex Helly gives an infeasible collection with at most \(s+1\) members. This collection includes the projected objective sublevel since the halfspaces share a feasible point. The remaining rows give the same optimum, and strict convexity gives the same minimizer.
+\end{proof}
+
+The support can vary with the state. Individual GES estimates need not give a common pointwise inequality, even for families with rank one. At a stationary state, the relevant rank is that of the zero-level barrier normals.
+
+\section{Exact order under gradient matching}
+\label{sec:finite}
+
+Let \(\dot p=u\) and \(v(p)=-\rho(p)p\), with positive locally Lipschitz \(\rho\), \(0\in\operatorname{int}U\), and \(C^2\) barriers. Let \(D\) be the component of \(C_{[m]}\) containing the strict target \(0\). For \(V(p)=\|p\|^2/2\), velocity \(0\) is feasible on each \(C_I\), and the projection inequality gives
+\begin{equation}
+ \dot V(p)\le-\|u_I(p)\|^2/\rho(p).
+ \label{eq:descent}
+\end{equation}
+Each trajectory is contained in a compact sublevel. At zero velocity only gradients with \(h_i(p)=0\) can carry KKT multipliers because \(0\) is an interior input. Hence the full stationary condition is \(p\in K(p)\), where
+\begin{align}
+ Z(p)&=\{i:h_i(p)=0\}, \notag\\
+ K(p)&=\operatorname{cone}\{\nabla h_i(p): i\in Z(p)\}.
+ \label{eq:cone}
+\end{align}
+The empty cone denotes \(\{0\}\), and interiors and boundaries of cones are ambient. Strict feasibility supplies a direction that pairs strictly positively with all generators. Pairing with that direction bounds the sum of the nonnegative coefficients of any bounded represented vector, which gives closedness.
+
+\begin{thm}[Exact boundary screening]\label{thm:boundary}
+The full filter is GAS on \(D\) precisely when there is no \(p\in D\setminus\{0\}\) with \(p\in\partial K(p)\). At any such boundary point there is a nonzero \(d\) satisfying
+\begin{equation}
+ \nabla h_i(p)^Td\ge0\ (i\in Z(p)),\qquad p^Td=0.
+ \label{eq:flat}
+\end{equation}
+Stationarity then has an independent support among the zero-level normals annihilated by \(d\). Its size is at most the rank of that face and at most \(n-1\).
+\end{thm}
+
+\begin{proof}
+A supporting hyperplane of \(K(p)\) through \(p\) gives \eqref{eq:flat}. Its normal can be oriented to pair nonnegatively with the cone, and its offset is zero since \(K(p)\) is a cone. Conversely, \eqref{eq:flat} and \(p\in K(p)\) force boundary membership. Every positive coefficient of a representation of \(p\) must use a generator in \(d^\perp\). A minimal support is independent because a dependence with a positive entry can be subtracted until a coefficient first reaches zero, preserving nonnegativity. This proves the rank claim.
+
+Let \(e\ne0\) be an equilibrium with \(e\in\operatorname{int}K(e)\). For some \(\delta>0\), every unit \(d\) with \(\nabla h_i(e)^Td\ge0\) for \(i\in Z(e)\) satisfies \(e^Td\ge\delta\). This follows by pairing \(e-\delta d\in K(e)\) with \(d\). Every limit of normalized displacements of safe points approaching \(e\) satisfies those linearized safety conditions. Thus \(V\) grows at least linearly along the safe set near \(e\).
+
+To see that \(e\) is isolated, suppose distinct equilibria \(e_j\to e\). For large \(j\), only rows in \(Z(e)\) may carry a positive coefficient. The strict direction at \(e\) stays positive on these rows and bounds the coefficient sums of the representations of \(e_j\). Pass to limits of the coefficients and normalized displacements. For each index with positive limiting coefficient, \(h_i(e_j)=h_i(e)=0\) eventually, so the limiting displacement \(d\) is orthogonal to that gradient. The limiting stationarity representation gives \(e^Td=0\), contrary to \(e^Td\ge\delta\).
+
+If \(D\) contains no nonzero boundary-cone equilibrium, all its other equilibria are isolated strict energy minima as above. The strict target is isolated, since the nominal input is feasible in a neighborhood. A small energy gap on the safe portion of a sphere about any of these equilibria traps nearby low-energy initial points. Equation \eqref{eq:descent} then makes them locally attractive. Every full trajectory in \(D\) has an equilibrium limit point by compactness and LaSalle. It eventually enters that point's attracting neighborhood. The corresponding basins give a disjoint relatively open cover of \(D\), so connectedness leaves only the basin of the target. Lyapunov stability follows from \(V\). Conversely, any nonzero point with \(p\in\partial K(p)\) is a distinct stationary state and rules out GAS.
+\end{proof}
+
+One can solve \eqref{eq:flat} at a fixed state by testing \(d_j=\pm1\) for each coordinate \(j\). Stationarity is conic feasibility on the resulting face. With polynomial barriers, the state search can be posed as semialgebraic feasibility on the target component. The same argument applies to a proper \(C^2\) positive definite energy and a positive definite velocity metric \(M(p)\) with nominal velocity \(-\rho M^{-1}\nabla V\). Replace \(p\) by \(\nabla V\) and \(\|u\|^2\) by \(u^TMu\). On the strict-safe neighborhood an additional critical point of \(V\) would itself meet the boundary criterion.
+
+\begin{cor}[Sharp order by boundary rank]\label{cor:rank}
+If the rank of the zero-level normals on \(D\) is at most \(r\), the exact radial GAS composition order is \(\min\{r,n-1\}\), also in the subclass with connected full safe sets. In dimension one the order is zero.
+\end{cor}
+
+\begin{proof}
+With \(q=\min\{r,n-1\}\), any boundary-cone equilibrium is a zero-velocity optimizer of a subfilter with at most \(q\) barriers by Theorem~\ref{thm:boundary} and the KKT sufficiency condition. Its point lies in that subfilter's safe set. Thus the small-subfamily hypotheses exclude it. For \(q=0\) the bound is already exact.
+
+For \(q\ge1\), take \(q\) parabolic simplex barriers in dimension \(q+1\), then add \(n-q-1\) unconstrained coordinates. In coordinates \((x,y,z)\) on \(\mathbb R\times\{\mathbf 1^Ty=0\}\times\mathbb R\), the barriers are
+\begin{align}
+ h_i&=F+(2q e_i-2\mathbf 1)^Ty, \notag\\
+ F&=(x-2)^2+\tfrac23 z-\tfrac53,\quad 1\le i\le q .
+ \label{eq:parabola}
+\end{align}
+The nominal law is \(-p/(1+\|p\|^2)\), with a unit input ball and unit gains. The supplement verifies strict feasibility, regularity, GAS of each proper subfilter, and a hyperbolic sink at \((3,0,1)\) in the original coordinates. The input ball stays inactive. In the added coordinates the optimizer is simply the nominal velocity, so all equilibria have those coordinates zero and the proper-subfamily conclusions persist by \eqref{eq:descent}. The lifted domain is contractible and has maximum zero-level rank \(q\). This witnesses the lower bound on connected domains.
+\end{proof}
+
+When \(r=n\), Corollary~\ref{cor:rank} gives the \(n-1\) law. The supplement gives the independent homological proof of that implication and a two-barrier example showing why the target component matters. The finite-order result is consistent with topological obstructions for continuous safe stabilization \citep{mestres2025converse,desa2026}, while its hypotheses and conclusion concern subfilters of a fixed controller.
+
+\section{No finite order for general filters}
+\label{sec:infinite}
+
+A planar construction shows that separate stability guarantees can fail to compose even when the barrier geometry is fixed near every safe boundary. Let \(J\) denote the planar quarter-turn and take the plant and nominal input
+\begin{equation}
+ \dot p=(-a+u)p+Jp,\quad a=8,\quad v(p)=0 .
+ \label{eq:plant}
+\end{equation}
+For \(s=\|p\|^2>0\), \(\dot s=2s(-a+u)\) and \(\dot\theta=1\).
+
+\begin{thm}[Arbitrary order with uniform smooth bounds]\label{thm:infinite}
+For \eqref{eq:plant} one can fix the input interval, a common disk radius, and unit barrier gains. For every \(m\ge2\), there are smooth families \(h_{i,m}\) and \(\bar h_{i,m}\) with the same \(m\) distinct nonredundant disk domains. Both equal the standard disk functions on a common radial collar containing the disk boundaries. All subfilters are strictly feasible and locally Lipschitz on neighborhoods of their safe domains. The \(h_{i,m}\) proper subfilters are GES on their own domains, while their full filter has an attracting interior periodic orbit of period \(2\pi\) and transverse multiplier \(e^{-2\pi}\). All the \(\bar h_{i,m}\) subfilters are GES.
+
+On a fixed workspace containing all disks there are uniform upper bounds for the derivatives of both families at every finite order. For any prescribed \(\varepsilon_m\downarrow0\), the two representations can satisfy \(\|h_{i,m}-\bar h_{i,m}\|_{C^k}\le\varepsilon_m\) whenever \(k\le m\). Consequently GAS and GES have no finite composition order, even with uniform derivative upper bounds and the stated boundary normalization.
+\end{thm}
+
+\begin{proof}
+Use evenly spaced disjoint smooth bumps \(B_i\) with mean \(1/m\) and height less than \(10/3\), and write \(B_I=\sum_{i\in I}B_i\). For integer \(K\ge100m\), let \(q_i\) solve \(q_i'+q_i=1/m-B_i(K\theta)\) periodically. The symmetric primitives give amplitudes of order \(1/(Km)\) for each row and for their sum. Use the interior functions
+\begin{equation}
+ H_{i,m}=A_m+s+\chi_m(s)q_i,\qquad A_m=3/4-1/m.
+ \label{eq:core}
+\end{equation}
+The cutoff rises from zero at \(b_m=1/4-1/(4m)\) to one at \(c_m=1/4-1/(8m)\), with \(H_{i,m}>0\) and \(H_{i,m,s}>7/10\). Fix \(S=13/5\), \(R=\sqrt{10}\) and \(U=[-16,16]\). Let \(\sigma\) rise smoothly from zero to one on \([S,S+1]\). With distinct unit centers \(d_i\) and \(G_i=R^2-\|p-d_i\|^2\), take
+\begin{align}
+ h_{i,m}&=(1-\sigma)\tau_m H_{i,m}+\sigma G_i, \notag\\
+ \bar h_{i,m}&=(1-\sigma)\tau_m(A_m+s)+\sigma G_i,
+ \label{eq:anchor}
+\end{align}
+where \(0<\tau_m\le1\) sets the interior scale. The patch admits \(u=a\) strictly and the exterior admits the nominal input. Each boundary is exposed at \((1-R)d_i\), strictly inside the other disks. The supplement verifies core feasibility within the cap. Strict slack near zero input coefficients and the smooth remaining interval endpoints give local Lipschitz projection.
+
+For \(s\le S\), scaling by \(\tau_m\) leaves all affine rows equivalent. The lower bounds for the \(h_{i,m}\) radial speed become
+\begin{equation}
+ L_i=\frac{\chi_m B_i(K\theta)-A_m-s-\chi_m/m}
+           {1+\chi_m' q_i}.
+ \label{eq:lower}
+\end{equation}
+On \(b_m\le s\le S\) the optimizer takes the largest \(L_i\). For proper nonempty \(I\), write \(\ell=m-|I|\) and \(w_I=s+\chi_m\sum_{i\in I}q_i\). Using omitted rows gives \(\dot w_I\le-\ell/(20m)\) at \(K\ge100m\) and reduces the sufficient frequency from quadratic to linear growth in \(m\). The inward outer field and this drift give bounded entry to the inner region and then to the nominal law. Every proper subfilter is GES at rate \(a\) with a finite prefactor. The empty subfilter is nominal.
+
+For the full filter on \(c_m\le s\le S\),
+\begin{equation}
+ \dot s=-s+1/4+B_{[m]}(K\theta)-1 .
+ \label{eq:cycle}
+\end{equation}
+Its periodic solution lies within \(9/(400m^2)\) of \(1/4\). A tube of squared-radius half-width \(1/(9m)\) stays in the effective annulus with \(\dot e=-e\). A full revolution takes \(2\pi\), giving the claimed attraction and multiplier. The target remains locally exponentially stable.
+
+For \(\bar h_{i,m}\), the unpatched lower bounds are \(-A_m-s\), so \(\dot s\le-s\) on \(0<s\le S\). The continuous radial speed is strictly inward on the compact outer patch and nominal beyond it. Thus the rate \(-\dot s/s\) has a positive lower bound for each subfilter, giving GES with unit prefactor.
+
+Finally the core terms \((1-\sigma)H_{i,m}\) and \((1-\sigma)(A_m+s)\) are smooth and compactly supported. Choose \(\tau_m\) small enough that the sum of their scaled \(C^k\) norms is at most \(\varepsilon_m\) for \(k\le m\). The shared \(\sigma G_i\) has uniform \(C^k\) bounds because \(\sigma\) is fixed and \(\|d_i\|=1\). For each fixed \(k\) the unscaled core terms of the finitely many early \(m<k\) are bounded as well. This proves uniform bounds and the closeness claim. The scaling can reduce the strict core residual as \(m\) grows. The collar and its canonical values and derivatives are independent of this scaling.
+\end{proof}
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.76\textwidth]{fixed_plant_cycle.pdf}
+ \caption{Certified three-disk example at \(K=192\). Left, numerical trajectories of nonempty subfilters. Right, computed full-filter periodic squared radius over one fast phase.}
+ \label{fig:cycle}
+\end{figure*}
+
+\subsection{A scale-invariant radial rate test}
+
+The mechanism in Theorem~\ref{thm:infinite} can be diagnosed directly in the scalar interval. Write \(d_i^s=\partial_s h_i\) and \(b_i=k_i h_i+\partial_\theta h_i\). For \(0\le\nu\le2a\), at a feasible state with \(s>0\),
+\begin{equation}
+ \dot s_I\le-\nu s
+ \ \Longleftrightarrow\
+ b_i\ge \nu s\,d_i^s
+ \quad (i\in I,\ d_i^s>0).
+ \label{eq:radialtest}
+\end{equation}
+Each positive coefficient in \(d_i^s\dot s+b_i\ge0\) gives a lower endpoint \(-b_i/d_i^s\). Negative coefficients give upper endpoints. In radial-speed coordinates the optimizer projects \(-2as\) onto the feasible interval. The nominal value and the actuator lower endpoint are at most \(-\nu s\). Therefore the projection is at most \(-\nu s\) precisely when each safety lower endpoint is. For positive \(\nu\), comparison gives \(\|p(t)\|\le e^{-\nu t/2}\|p(0)\|\). Conversely this estimate with unit prefactor gives the pointwise bound by differentiation at the initial state. Thus the fixed-rate estimate on the full domain composes from singleton tests.
+
+The ratio \(b_i/(s\,d_i^s)\) for a positive radial slope is unchanged by multiplying that row by a positive constant. An interior periodic orbit with varying radius has \(\dot s>0\) somewhere and there encounters a positive-slope row with \(-\partial_\theta\log h_i>k_i\). A constant-radius interior orbit requires equality for some positive-slope row at every point, since the nominal speed is strictly negative. These conditions measure angular variation relative to the barrier value. The absolute distances in Theorem~\ref{thm:infinite} can be arbitrarily small while this ratio stays fixed in the core.
+
+For a workspace \(\|p\|\le P\), define the residual at the test speed by
+\[
+ \mathcal R_\nu(h)=k h+\nabla h^T(Jp-\nu p/2).
+\]
+If a reference \(g_i\) satisfies \(\mathcal R_\nu(g_i)\ge\delta_i>0\), the bound
+\begin{align}
+ k_i\|h_i-g_i\|_\infty
+  &+P\sqrt{1+\nu^2/4}\,\|\nabla h_i-\nabla g_i\|_\infty
+ \le\delta_i
+ \label{eq:radius}
+\end{align}
+preserves \eqref{eq:radialtest} by Cauchy--Schwarz. For the unit-gain canonical disks at \(\nu=2a\), retain the factor \(\|p\|\) in the gradient error and complete the square in \(\|p\|\). With \(E_0=\|h_i-G_i\|_\infty\) and \(E_1=\|\nabla h_i-\nabla G_i\|_\infty\), the sufficient bound becomes
+\[
+ E_0+\frac{\big(\sqrt{(a-1)^2+1}+\tfrac12\sqrt{1+a^2}\,E_1\big)^2}
+              {2a-1}\le R^2-1.
+\]
+For \(a=8\) and \(R^2=10\), this allows \(E_0,E_1\le19/20\). The nominal input is then feasible on the tested workspace and gives rate \(a\).
+
+\section{Ordinary spherical barriers}
+\label{sec:spheres}
+
+For the radial integrator with nominal input \(-p\) in dimension \(n\ge2\), take \(n\) centers \(c_i=(a,b_i)\) where the \(b_i\) form a centered regular simplex of radius \(b>0\). Use exterior barriers \(h_i=\|p-c_i\|^2-R^2\), with \(R^2=b^2+d^2\), \(a>d>0\), and unit gains. The input is unbounded in this example. With \(o\) the projection onto the convex hull of the enabled centers and \(D(p)=(\|p\|^2-a^2+d^2)/2\), the filter is
+\begin{equation}
+ u_I(p)=-p+\max\{D(p),0\}\frac{p-o}{\|p-o\|^2}.
+ \label{eq:sphere}
+\end{equation}
+Indeed each row in the correction is \((p-c_i)^T(u+p)\ge D\). Averaging the rows with the projection weights proves a lower bound on the correction norm, which the displayed feasible correction attains. The weighted average of the safe squared distances bounds \(\|p-o\|^2\) below by \(d^2\).
+
+The nonzero equilibria are indexed by the nonempty faces \(L\subseteq I\) of the enabled simplex. Let \(o_L\) and \(\bar b_L\) be the corresponding center and transverse centroids, and \(r_L=\sqrt{d^2+\|\bar b_L\|^2}\). Then \(p_L=(1+r_L/\|o_L\|)o_L\). Stationarity forces the state onto the outward ray through its closest face centroid, with strict slack at all other rows. The normal eigenvalues are \(-1\) and the tangential eigenvalues are \(\|o_L\|/r_L\). The supplement derives these formulas and proves that every proper subfilter is AGAS on its own safe domain. The full filter has a sink at \((a+d,0)\) with a positive-measure basin. More generally, for exterior spheres with radial nominal gain \(\kappa>0\), independent active normals, strict complementarity and inactive actuators, the tangent block at a nonzero equilibrium has eigenvalue \(\kappa(\sum_i\lambda_i-1)>0\) whenever a tangent direction remains. Here \(p=\sum_i\lambda_i(p-c_i)\) is its positive active decomposition. These are properties of a fixed radial objective, alongside design methods that change the nominal energy or add circulation \citep{rimon1992,keyumarsi2025circulation}.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.76\textwidth]{spherical_subfamilies.pdf}
+ \caption{The first-order three-sphere family from a symmetric start. The right panel evaluates all three barrier functions. Negative values in proper runs occur at disabled barriers.}
+ \label{fig:sphere}
+\end{figure*}
+
+\section{Reproduction and verification}
+
+The separate \(K=192\) certificate for Figure~\ref{fig:cycle} gives GES of every proper subfilter, \(16/65<s_\star<33/130\), and transverse multiplier \(e^{-2\pi}\). A cap of \(15\) preserves the recorded feedback. The refinement run gave a maximum squared-radius difference of \(1.03\cdot10^{-5}\) at shared output times.
+
+Figure~\ref{fig:sphere} uses \(a=3\), \(b=1\), \(R=\sqrt 2\), and the axis start \((5,0,0)\). Across 210 QPs, the active-set solver and the hull formula agreed within \(1.1\cdot10^{-14}\). The two ODE solvers agreed within \(4.5\cdot10^{-8}\) over 14 trajectories. The companion data record the constants, seeds and tolerances.
+
+The Lean supplement checks finite conic support, rank screening, scalar projection, row scaling, the drift budget and the transverse return identity. The companion rational checker verifies the numerical constants in the linear frequency bound.
+
+\section{Conclusion}
+
+The boundary of the active normal cone gives the sharp rank-dependent GAS order for gradient-matched filters. Interior barrier variation can defeat every finite order for general scalar-input filters. On the rotating plant, the radial residual test gives a positive \(C^1\) stability radius about the canonical disk representation.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{paper_a_references,paper_a_round2}
+\end{document}

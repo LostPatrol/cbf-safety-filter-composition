@@ -1,0 +1,257 @@
+% Proof and reproducibility supplement to PAPER_A_AUTOMATICA.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[round,authoryear]{natbib}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Proof Supplement to Sharp Stability Composition Orders for Control Barrier Function Safety Filters}}
+
+\title{Proof Supplement\\[3pt]\large Sharp Stability Composition Orders for\\Control Barrier Function Safety Filters}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+This supplement gives the independent homological argument for the original \(n-1\) implication, the sharp parabolic witness, the full planar certificate, and the classification of the spherical subfilters. The two theoretical enhancements are proved in the main text. Section~\ref{sec:lean} identifies the parts checked in Lean and their assumptions.
+
+\section{Supporting directions, local topology and the original finite-order implication}
+
+Let \(V=\|p\|^2/2\) and \(O_I=\{h_i>0:i\in I\}\). All components refer to the closed safe domain unless specified otherwise. At a safe state with a boundary-cone certificate, one can obtain the supporting direction directly by projection. Take \(x_j\notin K\) with \(x_j\to p\in\partial K\), and \(y_j=\operatorname{proj}_K x_j\). The cone is closed because the strict common direction bounds the nonnegative coefficient sums of bounded sequences of represented vectors. The unit vectors \(d_j=(y_j-x_j)/\|y_j-x_j\|\) satisfy \(d_j^T(z-y_j)\ge0\) for \(z\in K\). Testing \(z=0,2y_j\) gives \(d_j^Ty_j=0\). A subsequence tends to a unit \(d\) with \(d^Tz\ge0\) on \(K\) and \(d^Tp=0\). The finite representation of \(p\) then uses only rows in \(d^\perp\). This is the bridge to the algebraic certificate in Section~\ref{sec:lean}.
+
+Here is a separate proof of the implication from global convergence of all subfilters with at most \(n-1\) rows, for \(n\ge2\). Strict feasibility at a safe point yields a common direction with strictly positive directional derivative on every zero-level barrier. The implicit function theorem along that direction gives local graphs for the zero levels. The safe set in a small product chart is the epigraph of their maximum, and the strict-safe set is the strict epigraph. Shrinking the chart leaves a horizontal slice above every graph. Vertical paths to this slice show that the strict part of the chart is path connected, and it is dense in the closed part. The adjacent strict-safe component label is locally constant on the closed set, by nesting charts at nearby points. On the target component this label is the component of \(O_{[m]}\) containing \(0\).
+
+Assume a nonzero equilibrium \(e\) lies in the target component. A smallest positive conic support of \(e\) is independent. It cannot have size at most \(n-1\), because then the same state would be a nonzero equilibrium for that tested subfilter. Call the resulting \(n\)-row support \(L\). In the local coordinate vector \(h_L(p)\), the gradient of \(V\) at \(e\) has strictly positive entries by stationarity. Thus \(e\) is a strict local minimum of \(V\) on \(C_L\). Choose a small sphere about \(e\), excluding \(0\) from its closed ball. On its intersection with \(C_L\), \(V\) exceeds \(V(e)\) by a positive gap, if that intersection is nonempty. Choose \(c>V(e)\) below that gap and let \(B=\{V<c\}\). There is a point \(q\in O_{[m]}\cap B\) sufficiently close to \(e\) to be inside the small sphere. It connects to \(0\) in \(O_{[m]}\), hence in \(O_L\). It also connects to \(0\) in \(B\). Any path between them in \(O_L\cap B\) would cross the small sphere below energy \(c\), so no such path exists.
+
+For each nonempty proper \(I\subsetneq L\), \(O_I\) and \(O_I\cap B\) contract by the GAS subfilter flow at rescaled time \(t/(1-t)\) and terminal value \(0\) at \(t=1\). Finite-time strict safety follows by comparison and \(B\) stays invariant by radial dissipation. To verify continuity at \(t=1\), use stability to choose a target neighborhood whose subsequent trajectories stay in any prescribed neighborhood. Each initial point enters the smaller neighborhood at finite time. Continuous dependence and a finite subcover bound these entry times on each compact subset of initial points. This gives locally uniform convergence and the desired continuous contraction.
+
+Let \(W_i=O_i\cup B\) for \(i\in L\). For any nonempty proper \(I\subsetneq L\), the intersection of its \(W_i\) is \(O_I\cup B\). The sets \(O_I\), \(B\), and \(O_I\cap B\) are open, nonempty and contractible, so \(O_I\cup B\) has zero reduced homology. For \(k\ge2\) open sets with all nonempty-index proper intersections nonempty and acyclic, reduced Mayer--Vietoris gives
+\[
+ \widetilde H_q\Big(\bigcap_{i=1}^k W_i\Big)
+ \simeq
+ \widetilde H_{q+k-1}\Big(\bigcup_{i=1}^k W_i\Big),
+ \qquad q\ge1 .
+\]
+Use induction, with \(k=2\) being the exact sequence. The union of the first \(k-1\) sets is acyclic by induction on a cover whose every intersection is acyclic. Its intersection with \(W_k\) is a union of \(k-1\) pairwise intersections. Their proper intersections are again acyclic. Apply the dimension shift to that cover and Mayer--Vietoris once more to add \(W_k\). This uses ordinary singular homology with integer coefficients \citep{hatcher2002}.
+
+Taking \(k=n\) and \(q=1\) yields \(H_1(O_L\cup B)=0\), since an open subset of \(\mathbb R^n\) has zero \(n\)-th homology. On the other hand \([q]-[0]\) is nonzero in \(\widetilde H_0(O_L\cap B)\) and maps to zero in both \(\widetilde H_0(O_L)\) and \(\widetilde H_0(B)\). Exactness forces \(H_1(O_L\cup B)\ne0\). This excludes the putative nonzero equilibrium on the target component. Compact sublevels, strict dissipation away from equilibria, and LaSalle complete the original implication.
+
+\paragraph{Disconnected domains.}
+In dimension two set \(h_\pm=w(x)\pm z\), with \(w(x)=(x-2)^2/(1+(x-2)^2)-1/2\), use the unit input ball and nominal velocity \(-p/(1+\|p\|^2)\). The single-filter stationarity equations at a nonzero equilibrium require \(w<0\) and \(x=-ww'\). The former gives \(1<x<3\), while \(|ww'|\le3\sqrt{3}/16\) from \(\|w\|_\infty=1/2\) and \(\|w'\|_\infty=3\sqrt{3}/8\). Each singleton is GAS by radial dissipation. The full safe set \(|z|\le w(x)\) has two components, \(x\le1\) and \(x\ge3\). Slater holds because the row gradients are nonzero at each single boundary, and both gradients have the same strict inward \(x\) direction at their two simultaneous zeros. They are independent near the full-safe points since \(w'(x)\ne0\) there. The input ball is inactive on safe points, and finite smooth selection gives local Lipschitz feedback. At \((3,0)\) the sum of the two active gradients is \((1,0)\), giving a nonzero equilibrium by positive equal multipliers. It lies in the other component.
+
+\section{Parabolic sharpness in every boundary-rank class}
+
+For \(q\ge1\), write \(p=(x,y,z)\) in \(\mathbb R\times H\times\mathbb R\), \(H=\{y\in\mathbb R^q:\mathbf1^Ty=0\}\), with the inherited Euclidean metric. Set
+\[
+ b_i=2q e_i-2\mathbf1,\qquad
+ F=(x-2)^2+\tfrac23z-\tfrac53,\qquad h_i=F+b_i^Ty .
+\]
+Take nominal velocity \(-p/(1+\|p\|^2)\) and unit gains. At the target all barriers equal \(7/3\). A small positive \(z\)-velocity is a common strict direction on every safe set. The projection norm is at most the nominal norm, which is at most \(1/2\), so every centered input ball of radius greater than \(1/2\) gives the same feedback as the recorded unit ball. In a zero combination of the gradients \((2(x-2),b_i,2/3)\), the coefficients sum to zero by the \(z\) component. The \(y\) components then make each coefficient zero, proving independence. The affine QP is continuous by strict feasibility and uniqueness. For instance any feasible point at a reference state can be approximated by blending with a strictly feasible point, which is still feasible at nearby states. Once the ball is inactive, equality projection for each independent active set is smooth. A continuous selection from finitely many smooth maps is locally Lipschitz. Indeed, on a small ball the maps share a Lipschitz constant, and along a segment only branches that agree with the selected value at a given parameter can be selected arbitrarily close to it. Their local bounds extend along the segment by the triangle inequality and continuity.
+
+For a nonzero equilibrium of a nonempty proper subfamily, normalize its positive stationarity multipliers. For a convex combination \(b\) of its supported \(b_i\) and some \(\lambda>0\) one obtains
+\[
+ \lambda x=2(x-2),\quad \lambda y=b,\quad \lambda z=2/3,\quad
+ F=-\|b\|^2/\lambda .
+\]
+The last equation uses the active equalities averaged with those weights. A missing index forces one coordinate of \(b\) to be \(-2\). Thus \(\|b\|^2\ge4\). Since \(z>0\) and \(F<0\), \(x>0\), whence \(\lambda<2\). The two bounds \(F<-2\) and \(F>-5/3\) contradict each other. Each proper filter is GAS, including the nominal empty case, by radial dissipation and absence of other equilibria.
+
+At \(p_e=(3,0,1)\) all rows are tight and the multipliers \(3/(22q)\) are strictly positive. The active projection therefore remains smooth nearby. Stack the active gradients in \(A\) and let \(J_e\) be the velocity Jacobian. Differentiating \(\dot h=-h\) gives \(A J_e=-A\). On the tangent \(t=(1,0,-3)/\sqrt{10}\), \(p_e^Tt=0\) and each Hessian contributes \(2t_x^2\). Thus the tangential eigenvalue is \(-1/11+(3/22)(2/10)=-7/110\), and the remaining \(q\) eigenvalues are \(-1\). The sink's basin contains strictly safe points arbitrarily close to it and hence an ambient open subset.
+
+The full safe set contracts by first scaling \(y\) to zero. Every barrier along this homotopy is a convex combination of its starting value and \(F\), which is the mean of all \(h_i\). Then retract the epigraph in the \((x,z)\) plane to the graph of \(\max\{5/2-3(x-2)^2/2,0\}\) and contract it to \(x=0\) there. This ends at the target. To reach any ambient dimension \(n\ge q+1\), make the \(q\) barriers independent of the added coordinates. The unit ball remains inactive by the same projection estimate, so their velocities are the nominal ones. The equilibrium equations force them to zero, and the Jacobian at the sink adds diagonal entries \(-1/11\). This family attains maximum zero-level rank \(q\) and requires all \(q\) rows to witness its full-filter failure.
+
+\section{Parameter and drift estimates for arbitrary planar families}
+
+Use \(s=\|p\|^2\) and \(\dot\theta=1\) for the rotating plant in the paper, with \(a=8\). Let \(\phi(v)=\exp(-1/(1-v^2))\) on \(|v|<1\), and \(0\) elsewhere. Place the \(m\) periodic bumps \(B_i=4\phi/\int_{-1}^1\phi\) with half-width \(\pi/(2m)\) at phases \(2\pi(i-1)/m\). They have disjoint supports, means \(1/m\), and common height \(B<10/3\), verified below. Hereafter \(B_i\) and \(B_I=\sum_{i\in I} B_i\) denote their values at \(K\theta\). Use
+\begin{equation}
+ K\ge100m,\qquad T=2\pi/K,\qquad mT\le\beta=11/175 .
+ \label{eq:freq}
+\end{equation}
+
+\paragraph{Primitive and response estimates.}
+Let \(P_i\) be the primitive of \(B_i-1/m\) integrated from its pulse center, and let \(P_*\) be the primitive of \(B_{[m]}-1\) from any pulse center. By symmetry these are odd periodic primitives of mean zero, with periods \(T\) and \(T/m\), respectively. For a nonnegative even waveform of period \(L\) and mean \(\mu\), the accumulated waveform and the accumulated mean on its positive half-period both lie in \([0,\mu L/2]\). Thus \(\|P_i\|_\infty\le T/(2m)\). The full waveform is nonincreasing on its positive half-period. Its primitive is nonnegative there and is bounded above by \(\min\{(B-1)t,L/2-t\}\) for \(L=T/m\) and \(0\le t\le L/2\). This gives \(\|P_*\|_\infty\le (7/20)T/m\).
+
+Write \(q_i=-P_i+Z_i\), where \(Z_i'+Z_i=P_i\), and likewise \(q_*=\sum_i q_i=-P_*+Z_*\). In each case the solution \(Z\) is periodic and has mean zero. Averaging its differences over the circle of length \(L\) gives \(\|Z\|_\infty\le (L/4)\|Z'\|_\infty\), since the mean circular distance from any point is \(L/4\). Hence \(\|Z\|_\infty\le L\|P\|_\infty/(4-L)\). With \eqref{eq:freq}, these bounds give
+\begin{equation}
+ \|q_i\|_\infty\le a_qT/m,\qquad
+ \|q_*\|_\infty\le b_qT/m,\qquad
+ a_q=101/200,\quad b_q=44/125.
+ \label{eq:linear-response}
+\end{equation}
+For \(m\ge3\) the sum of the bounds on \(Z_i,Z_*\) is less than \((1/200)T/m\).
+
+\paragraph{Core, actuator cap and outer patch.}
+Use \(\chi=\chi_m(s)=g(8m(s-b_m))\), where \(g\) is the smooth step generated by \(e^{-1/t}\) on \(t>0\), extended as zero for \(t\le0\), and \(g=1\) when its argument is at least one. Put \(C=A_m+s\), \(d=\chi'_m(s)\) and \(N_i=\chi(B_i-1/m)-C\). The exact cutoff bound \(0\le g'\le2\) gives \(d\le16m\). Hence \(H_i=C+\chi q_i>0\) and \(1+dq_i>7/10\) by \eqref{eq:linear-response}. On \(b_m\le s\le S\), \(L_i=N_i/(1+dq_i)\ge-2(s+3/4)\ge-16s\). The smallest admissible input for row \(i\) is \(a+L_i/(2s)\). The excess \(\max(0,L_i/(2s))\) is at most \(7.563325\), verified below. Thus \(u=a+31/4<16\) is a strict witness and the optimizer takes \(\dot s=\max_{i\in I}L_i\) for a nonempty subfamily in this region. At \(s\le b_m\), \(u=a\) is a strict witness. Positive core scaling cancels from each affine row.
+
+Fix \(S=13/5\), \(R^2=10\) and \(U=[-16,16]\), and use \(\sigma=g(s-S)\). On the patch \(S\le s\le S+1\), the core residual at \(u=a\) is strictly positive since \(3/4+s-B\ge1/60\). The quadratic \(G_i=R^2-\|p-d_i\|^2\), \(\|d_i\|=1\), and its zero-radial-speed residual \(G_i+\partial_\theta G_i\) are positive for \(s\le S+1\) by \(R^2>1+(S+1)+2\sqrt{2(S+1)}\). Thus the patch has a strict witness \(u=a\). In the exterior the nominal residual is bounded below by \(R^2-1-((a-1)^2+1)/(2a-1)=17/3>0\), by completing the square. These arguments also apply with \(H_i\) replaced by \(A_m+s\) for the reference. The boundary collar is canonical, and \((1-R)d_i\) exposes disk \(i\) while lying strictly inside the other disks. Every nonempty safe domain lies in \(\|p\|\le R+1\).
+
+A row with zero input coefficient is strictly slack on the bounded input interval and is locally redundant. All other rows give smooth local endpoints. Minima, maxima and scalar interval projection therefore give local Lipschitz feedback. The barrier comparisons give invariance and the compact safe domains give forward completeness. The same statements hold for the empty nominal filter on the plane.
+
+\paragraph{Proper subfamilies and a reduction over all sizes.}
+Let \(I\) be proper and nonempty, \(\ell=m-|I|\) and \(j=|I|-1\). Let \(q_I=\sum_{i\in I}q_i\) and \(w_I=s+\chi q_I\). At an index \(i\) attaining the largest lower endpoint, direct differentiation gives
+\begin{equation}
+ \dot w_I=-C+\chi j/m-\chi(B_I-B_i)-\chi q_I+
+            \frac{d(q_I-q_i)N_i}{1+dq_i}.
+ \label{eq:linear-identity}
+\end{equation}
+A singleton has \(\dot w_I=-C-\chi q_i<-\ell/(20m)\) on \(b_m\le s\le S\). For all proper \(I\), \(q_I=q_*-\sum_{k\notin I}q_k\) gives
+\[
+ |q_I|\le a_q (T/m)\min\{|I|,\ell+1\}.
+\]
+On \(c_m\le s\le S\), the derivative term in \eqref{eq:linear-identity} vanishes and \(m\dot w_I\le-\ell+1/8+a_q\beta\le-\ell/20\).
+
+Consider \(j\ge1\) on the cutoff transition, where \(t=8m(s-b_m)\in[0,1]\) and \(C=1-(5/4-t/8)/m\). For \(N_i\le0\), use \(-N_i\le C+\chi/m\) and
+\[
+ |q_I-q_i|\le (T/m)\min\{a_qj,a_q\ell+c_-\},
+ \qquad c_-=a_q+b_q.
+\]
+For \(N_i>0\), row \(i\)'s pulse is present. At distance \(Tv/(4m)\) from its center, with \(0\le v<1\), \(P_*-P_i\) has magnitude at most \((T/m)v/4\). Both primitives vanish at the center and their derivatives differ by \(-(1-1/m)\) on this pulse. Put \(Q=\chi B-C-\chi/m>0\). The profile satisfies \(B_i\le B(1-v^2)\), since \(-\log(1-v^2)\le v^2/(1-v^2)\). Maximizing \(v(Q-\chi Bv^2)\) for \(v\ge0\) gives
+\[
+ \frac{vN_i}{4}\le \frac{Q}{6\sqrt3}<\frac{Q}{10}.
+\]
+Consequently \(|(q_I-q_i)N_i|\le(T/m)\min\{a_qj,a_q\ell+c_+\}\,Q\), with \(c_+=21/200\). This follows by either summing the \(j\) rows directly or writing \(q_I-q_i=q_*-q_i-\sum_{k\notin I}q_k\) and using the bound on \(Z_i,Z_*\).
+
+The following reduction checks the drift uniformly for unbounded \(m\). In a class with \(m\ge m_0\) and \(\min\{|I|,\ell+1\}/m\le M_0\), set
+\begin{align*}
+ F&=\frac{8\beta g'}{1-8a_q\beta g'/m_0},\\
+ \gamma_+&=\max\{0,(10/3-1/m_0)\chi-1+(5/4-t/8)/m_0\},\\
+ H_\ell&=(19/20)\ell-1/4+t/8-M_0a_q\beta\chi .
+\end{align*}
+The bound \(Q\le\gamma_+\) follows as \(5/4-t/8-\chi>0\). Use \(\gamma_-=1\) or, for a fixed \(m=m_0\), use \(\gamma_-=1-(5/4-t/8-\chi)/m_0\). After dropping \(-\chi(B_I-B_i)\), \eqref{eq:linear-identity} gives \(m\dot w_I\le-\ell/20\) if for both signs
+\begin{equation}
+ F\gamma_\pm\min\{a_qj,a_q\ell+c_\pm\}
+ \ \le\ H_\ell+(1-\chi)j.
+ \label{eq:linear-reduced}
+\end{equation}
+
+All denominators on the right are positive. The ratio of the minimum in \eqref{eq:linear-reduced} to \(H_\ell+(1-\chi)j\) increases up to \(j=\ell+c_\pm/a_q\) and is nonincreasing afterward. For \(\ell=1,j\ge3\) the breakpoint is below \(3\). For \(\ell\ge2\) the ratio at the breakpoint decreases with \(\ell\), since \(H_\ell/(\ell+c_\pm/a_q)\) increases. This reduces the checks to the four rows below. The last two columns give upper bounds on the left minus the right of \eqref{eq:linear-reduced} at the reduced values.
+\[
+\begin{array}{c|c|c|c|r|r}
+ \ell & j & m_0 & M_0 & + & -\\ \hline
+ 1 &1 &3 &2/3 &-0.019242 &-0.502771\\
+ 1 &2 &4 &1/2 &-0.030747 &-0.250030\\
+ 1 &3 &5 &2/5 &-0.170062 &-0.047685\\
+ 2 &2+c_\pm/a_q &4 &3/5 &-0.167274 &-0.616526
+\end{array}
+\]
+The first two rows use the fixed-size \(\gamma_-\). In the last row \(m\ge4\) and \(\min\{|I|,\ell+1\}\le\lfloor(m+1)/2\rfloor\le3m/5\). Together with the singleton and outer core estimates, this proves \(\dot w_I\le-\ell/(20m)\) throughout \(b_m\le s\le S\).
+
+\paragraph{Exact arithmetic for the bump, cutoff and caps.}
+For \(x\ge0\), let \(E(x)=\sum_{k=0}^{24}x^k/k!\). The bounds on \(e^{-x}\) are \(1/E(x)\) above and \([E(x)+x^{25}/(25!(1-x/26))]^{-1}\) below for \(x<26\), with lower bound zero otherwise. The latter bound uses a geometric majorant for the positive Taylor tail. The normalized half-bump integrand \(\exp[-v^2/(1-v^2)]\) decreases to zero on \([0,1]\). A 256-cell right-endpoint lower sum, rounding each exponential lower bound down to a multiple of \(10^{-6}\), is at least \(0.601496>3/5\). Since the bump height is twice the reciprocal of that half-integral, \(B<10/3\).
+
+In \(0<t<1\), \(g(t)=(1+e^{-\xi(t)})^{-1}\) with \(\xi=1/(1-t)-1/t\). Its slope is symmetric and decreases on \([1/2,1]\), with maximum \(g'(1/2)=2\). For \(y=2t-1\ge0\), this follows from
+\[
+ \frac{\xi''}{(\xi')^2}
+ =\frac{y(3+y^2)(1-y^2)}{2(1+y^2)^2}
+ \le\frac{2y}{1+y^2}\le\tanh(\xi/2),
+\]
+where the last inequality is a consequence of \(\sinh x\ge x\) for \(x\ge0\). On each of 512 equal cells in \(t\), take the upper step at its right endpoint and the upper slope at the point closest to \(1/2\). Use the rational exponential bounds in both evaluations. In \(g'=\xi'e^{-|\xi|}/(1+e^{-|\xi|})^2\) the latter factor increases with \(e^{-|\xi|}\in[0,1]\). The left endpoint bounds \(t\) below in \(H_\ell\) and \(\gamma_+\), and the right endpoint bounds \(t\) above in the fixed-size \(\gamma_-\). This yields the table by exact rational arithmetic. The same cells bound the excess input \(N_i^+/[2s(1+dq_i)]\) above. For \eqref{eq:freq}, \(s\) and the denominator are smallest at \(m=2\) at fixed \(t\), using \eqref{eq:linear-response}, and the numerator upper bound decreases with \(m\). Outside the transition with \(\chi=1\), use the bound \((10/3-3/4-s)/(2s)\) at \(s=c_2\). The resulting overall upper bound is \(7.563325\). The code \path{code/certify_planar_bounds.py} gives the complete rational calculations.
+
+\paragraph{Entry, decay and full-family orbit.}
+For \(s\ge S\), the velocity points radially inward. On the patch the strictly feasible positive input \(a\) gives an optimizer \(u<a\), and the exterior is nominal. Compactness bounds the entry time to \(s\le S\) for each nonempty safe domain. The negative drift and bounded \(w_I\) then give bounded entry to \(s\le b_m\) for every proper nonempty \(I\). There \(\dot s=-\min\{16s,A_m+s\}\le-3s\) since \(A_m\ge2b_m\). Between \(b_m\) and \(s_N=A_m/15\), the law \(\dot s=-A_m-s\) gives an additional entry time at most \(\log(45/32)\). Below \(s_N\), the filtered law is nominal. If the total entry time is bounded by \(t_E\), an admissible state estimate has \(\lambda=8\) and \(M=\max\{1,(R+1)e^{8t_E}/\sqrt{s_N}\}\). Starts below \(s_N\) are nominal already.
+
+For the full family on \(c_m\le s\le S\), the exact lower endpoints give \(\dot s=-s+1/4+B_{[m]}-1\). Thus \(s_\star=1/4-q_*\) satisfies \(|s_\star-1/4|<9/(400m^2)\). The entire strip \(|s-s_\star(\theta)|\le 1/(9m)\) lies in the strict-safe annulus, where the error obeys \(\dot e=-e\). It stays there. The least Cartesian period is \(2\pi\), as \(\dot\theta=1\) and \(s_\star>0\). The transverse return factor is \(e^{-2\pi}\). The nominal neighborhood of the target is exponentially stable.
+
+For the paired reference \(\bar h_i\), the interior lower bound is \(-A_m-s\) and the core estimate becomes \(\dot s\le-s\). Compactness on the strictly inward patch gives a positive lower bound for \(-\dot s/s\), and outside the patch the rate is nominal. This proves reference GES with unit prefactor. To enforce the prescribed \(C^k\) distances, take \(\tau_m\) to be \(\varepsilon_m\) divided by one plus the maximum over \(i\le m,k\le m\) of the sum of the two unscaled core \(C^k\) norms. Both cores are compactly supported. For fixed \(k\), the finitely many \(m<k\) have finite norms and \(\tau_m\le1\). Since \(\sigma G_i\) has a uniform \(C^k\) bound on the workspace, this proves the claimed uniform derivative upper bounds and leaves the full dynamics near its periodic orbit unchanged.
+
+\subsection{Certificate at the plotted frequency}
+\label{sec:k192}
+
+For the three-disk illustration take \(K=192\), \(\tau_3=1\), \(A=A_3=5/12\), \(b=b_3=1/6\), and \(c=c_3=5/24\). Use the same bump and cutoffs with equally spaced unit disk centers. For \(S=B+3\) the recorded illustration uses \(R^2=S+3+2\sqrt{2(S+1)}\) and \(U_*=a+8(B+1)+1\). The instance certificate below covers this geometry at its own frequency.
+
+\paragraph{Periodic response bounds.}
+Write \(T=2\pi/192<11/336\). For an even nonnegative waveform of period \(L\) and mean \(\mu\), integrate the difference from its mean or the negative of that difference from the symmetry center. This gives an odd periodic primitive \(P\). On each positive half-period the accumulated waveform and the mean term both lie in \([0,\mu L/2]\), so \(\|P\|_\infty\le\mu L/2\). The periodic response to \(P'\) in \(q'+q=P'\) is \(q=P-z\), with \(z'+z=P\) and \(z\) of zero mean. Since \(z\) is periodic, the mean circular distance of other phases from any given phase is \(L/4\). Averaging differences of \(z\) from its value at that phase gives
+\[
+ \|z\|_\infty\le (L/4)\|z'\|_\infty
+ \le (L/4)(\|P\|_\infty+\|z\|_\infty).
+\]
+Apply this to \(1/3-B_i(K\theta)\) with \(L=T\), and to \(B_{[3]}(K\theta)-1\) with \(L=T/3\). In each case \(\|P\|_\infty\le T/6\) and \(\|z\|_\infty\le \Delta=T^2/[6(4-T)]\). In particular both responses have magnitude less than \(q_0=1/180\).
+
+On the support of \(B_i(K\theta)\), let the signed phase relative to its center, in units of \(T\), be \(x\), and let \(v=12|x|\). Each other row \(j\) is outside its own support at signed phase of magnitude between \(1/4\) and \(5/12\). There the magnitude of its primitive is \(T(1/6-|x\pm 1/3|/3)\), at most \(T(2+v)/36\). Also \(B_i(K\theta)\le B/(1+v^2)\) by \(\exp(v^2/(1-v^2))\ge 1+v^2\). Since \((2+v)/(1+v^2)\le17/8\),
+\begin{equation}
+ |q_j| B_i(K\theta) \le B(17T/288+\Delta) < M_0=7/1000
+ \qquad (i\ne j).
+ \label{eq:k192-cross}
+\end{equation}
+The inequality holds off the support as well. The rational bound \(B<7/2\) used here is verified below.
+
+\paragraph{Core interval and proper subfilters.}
+Write \(\chi=\chi_3(s)\), \(d=\chi_3'(s)\), and \(C=A+s\). For the width-\(1/24\) step, \(0\le d\le48\), as verified below. Then \(H_i\ge A-q_0>0\) and \(1+d q_i\ge11/15\). On \(b\le s\le S\), the test speed \(2(B+1)\) is strictly feasible since \(H_i+\partial_\theta H_i=C+\chi(1/3-B_i)>-B\). The corresponding input is at most \(a+6(B+1)<U_*\). The other regions have the strict witnesses already given, since the chosen \(R^2\) exceeds both outer bounds. The patch and exterior therefore give compact invariant safe domains and bounded entry to \(s\le S\) for nonempty subfilters. They also give local Lipschitz feedback together with the strictly feasible core interval. In the core with \(s\ge b\), each lower endpoint \(L_i=N_i/(1+d q_i)\), \(N_i=\chi(B_i-1/3)-C\), satisfies \(L_i\ge-2(s+3/4)\ge-16s\). Hence the optimizer attains the largest such endpoint for a nonempty subfamily.
+
+Use \(w_I=s+\chi\sum_{i\in I}q_i\). For a singleton its derivative is \(-C-\chi q_i< -1/50\) for \(b\le s\le S\). For a pair \(I=\{i,j\}\), \(1+d(q_i+q_j)\ge7/15\), so \(\dot w_I\) is the maximum over the two endpoint branches. For branch \(i\) it is
+\[
+ -C+\frac{\chi}{3}-\chi(q_i+q_j)-\chi B_j
+       +\frac{d q_j}{1+d q_i}\,N_i ,
+\]
+where the bumps are evaluated at \(K\theta\). If \(N_i>0\), use \(N_i\le\chi B_i\) and \eqref{eq:k192-cross}. If \(N_i\le0\), use \(-N_i\le C+\chi/3\). Dropping the nonpositive \(-\chi B_j\) gives the two respective upper envelopes
+\begin{align}
+ D_+ &= -C + (1/3+2q_0)\chi + \frac{d M_0}{1-dq_0}\chi, \notag\\
+ D_- &= -(1-\beta)C + \big((1+\beta)/3+2q_0\big)\chi,\qquad
+ \beta=\frac{d q_0}{1-d q_0}.
+ \label{eq:k192-envelopes}
+\end{align}
+On \(c\le s\le S\), \(d=0\) and these bounds are below \(-1/50\). On \(b\le s\le c\) the rational calculation below gives the same inequality for both branches. This covers every pair without any restriction on phase.
+
+\paragraph{Rational bounds for the bump and step.}
+The instance checker \path{code/certify_planar_k192.py} uses the same Taylor remainder and slope formulas. Its 32-cell right-endpoint sum is at least \(587825/10^6>4/7\), which suffices for \(B<7/2\). On each of 256 equal cells \([l,u]\) in \(t=24(s-b)\), bound \(C\) below by \(7/12+l/24\), \(\chi\) above by \(g(u)\), and \(d\) above by the maximum slope at the point closest to \(1/2\). Since \(0\le\beta\le4/11\) in \eqref{eq:k192-envelopes}, substitution gives upper bounds \(-28030/10^6\) and \(-68924/10^6\), respectively.
+
+The additional cap check uses \(B<10/3\) and \(1+dq_i\ge1-d/180\). Applying the same 512-cell method to the excess input yields \(N_i^+/[2s(1+dq_i)]\le6.491297\) on the transition and below this value on the rest of the core. The input \(a+27/4<15\) is therefore a strict witness there. The patch witnesses give \(0\le u<a\) for the actual optimizer, and the exterior is nominal. Consequently the smaller cap \(U=[-15,15]\) gives the same continuous feedback throughout the safe domains of the recorded illustration.
+
+\paragraph{Global convergence and the full-family return.}
+The bound \(\dot w_I\le-1/50\) on \(b\le s\le S\) gives bounded entry to \(b\), followed by the exact inner law and entry to \(s_N=A/15=1/36\). The same GES argument applies on each proper subfamily's safe domain. The empty filter is nominal.
+
+The periodic response already gives \(|s_\star-1/4|<1/180\). The sharper full primitive bound \((7/20)T/3\) and \(T/3\le11/1008\) improve this to
+\[
+ |s_\star-1/4|\le 77/20105 <1/260,\qquad
+ 16/65<s_\star<33/130 .
+\]
+Since \(16/65-c=59/1560\), the closed strip \(|s-s_\star(\theta)|\le59/1560\) is strictly inside the safe effective annulus of the full law. There \(\dot e=-e\), so the strip is invariant and the transverse multiplier is \(e^{-2\pi}\) over the least Cartesian period \(2\pi\). The same bounds hold for these disks at any integer \(K\ge192\), since they use an upper bound on \(T\). The plotted samples use floating-point quadrature, Fourier and spline evaluations, and numerical integration. Section~\ref{sec:lean} and the companion data identify the different verification scopes.
+
+\Needspace{6\baselineskip}
+\section{Equilibria, spectrum and basins for ordinary spheres}
+
+Let the enabled centers \(c_i=(a,b_i)\) be a face of the regular simplex with \(n\) vertices \(b_i\), \(\|b_i\|=b\), and set \(R^2=b^2+d^2\), \(a>d>0\). The target is exterior. At a safe state, let \(o\) be the projection of \(p\) onto the convex hull of the enabled centers. The weighted variance identity at the barycentric weights of \(o\) gives \(\|p-o\|^2\ge d^2\). The expression in the paper for the correction is thus locally Lipschitz near each safe state. The common direction \(p-o\) gives strict feasibility for unbounded inputs.
+
+At a nonzero equilibrium of an enabled family \(I\), the correction gives \(p=\tau(p-o)\) with \(\tau>0\). Let \(L\) be the face with positive barycentric weights of \(o\). Projection makes the constraints for \(L\) tight and hence \(h_i(p)=0\) on \(L\). Write \(p=\sum_{i\in L}\lambda_i(p-c_i)\), with positive weights and sum \(\tau\). At each tight sphere
+\[
+ p^T(p-c_i)=\tfrac12(\|p\|^2+R^2-\|c_i\|^2)<\tfrac12\|p\|^2.
+\]
+Dotting the stationarity equation with \(p\) gives \(\tau>2\). Hence \(p\) is a positive multiple of \(o\), and \(o\) is perpendicular to all face differences. The only point in the affine face with this property is its centroid \(o_L\) because the transverse simplex pairwise products are equal. The active distance identity gives \(\|p-o_L\|^2=R^2-\|c_i-o_L\|^2=d^2+\|\bar b_L\|^2\) for \(i\in L\). Thus \(p_L=(1+r_L/\|o_L\|)o_L\), \(r_L=\sqrt{d^2+\|\bar b_L\|^2}\). Conversely \(p_L\) has strict slack at the excluded centers, since their products with \(\bar b_L\) are smaller than those of the face vertices. It has a strictly positive equal-multiplier representation using \(L\).
+
+The active gradient differences span the face directions. Their mean is proportional to \(p_L-o_L\), a nonzero perpendicular, so the active gradients are independent. Strict complementarity and this independence make the velocity law smooth near the equilibrium. Its active-coordinate normal dynamics have eigenvalues \(-k_i\) from \(\dot h_i=-k_i h_i\). On the joint tangent space the multiplier derivatives vanish after orthogonal projection. For a radial nominal gain \(\kappa\), each Hessian is \(2I\) with physical KKT multiplier \(\kappa\lambda_i/2\), so the tangent matrix is \(\kappa(\sum_i\lambda_i-1)I\). This argument applies to arbitrary exterior spheres at a regular strictly complementary equilibrium with inactive actuators. In the unit-gain simplex it is \((\|o_L\|/r_L)I\). Every proper family has only hyperbolic saddles away from the locally exponentially stable target. With all \(n\) rows active, there are no tangential directions and the nonzero equilibrium \(p_{[n]}=(a+d,0)\) is a sink. The local safe strict set is nonempty by strict feasibility, giving a positive-measure basin.
+
+Every trajectory is precompact by radial dissipation and has limit set contained in the finite equilibrium set. The limit set is connected, being the intersection of nested compact connected closures of the trajectory tails, so the trajectory converges to a point. Each saddle's local stable manifold is null in the ambient dimension. Every safe trajectory converging to that saddle enters its local stable manifold by some integer time. The finite-time flow is locally bi-Lipschitz near the corresponding segments of the trajectory because it admits a locally Lipschitz extension on an open neighborhood. Thus countable pullbacks remain null. This proves AGAS of every proper family on its own safe set.
+
+The safe set is path connected for any of these spherical subfamilies in \(n\ge2\). Starting at \((x,y)\), move \(x\) away from the center plane \(x=a\) until \(|x-a|>R\), keeping \(y\) fixed. There one can move \(y\) to a vector of norm greater than \(R+b\) and traverse the \(x\) direction to \(x<\min\{0,a-R\}\) without entering a ball. At this \(x\), set \(y=0\) and then move to the target along the axis with \(x\le0\). The final segment has squared distance at least \(a^2+b^2>R^2\) to every center.
+
+For both numerical starts, a centered input cap of radius \(5.001\) contains the entire unbounded-input feedback along the trajectories. Zero is feasible on the safe domain, so projection gives \(\|u_I(p)\|\le\|p\|\), and radial dissipation gives \(\|p(t)\|\le\|p(0)\|\le\sqrt{25.0052}<5.001\).
+
+\Needspace{24\baselineskip}
+\section{Formal proof and reproducibility crosswalk}
+\label{sec:lean}
+
+The Lean source \path{formal/PaperABridges.lean} contains the following checked results over real scalars.
+
+\begin{itemize}
+ \item \texttt{sparseConicSupport} constructs an independent support by finite elimination.
+ \item \texttt{independentSupportRank} bounds its size by the dimension of a containing normal subspace.
+ \item \texttt{criticalSupportBelowDimension} restricts the representation to the kernel of the supporting linear functional and bounds its size by the ambient dimension minus one.
+ \item \texttt{lowOrderScreening} transfers a low-order exclusion to boundary stationarity.
+ \item \texttt{lowOrderScreeningAtRank} also imposes the rank bound on the exposed face.
+ \item \texttt{positiveScalingPreservesRow} checks the row identity used in the anchored example.
+ \item \texttt{intervalProjectionRate} checks the scalar interval identity for the rate criterion.
+ \item \texttt{supportRatioAtBreakpoint} bounds the direct and complement ratio by its value at their crossing.
+ \item \texttt{omittedRowsDrift} converts the normalized inequality budget to the new uniform rate.
+ \item \texttt{properNumeratorBound} and \texttt{properCorrectedDrift} are retained algebraic bridges for the earlier sufficient frequency estimate.
+ \item \texttt{periodicTransverseReturn} uses an integrating factor to check the exact factor \(e^{-2\pi}\).
+\end{itemize}
+
+The source is compiled with Lean~4.36.0 and the mathlib revision specified in the build instructions. The printed axiom dependencies are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The screening proof takes conic stationarity and its supporting functional as input. The radial proof takes the differential equation or inequality budgets as input. The analytic proof and rational checker establish the phase enclosures and verify the frequency and cap constants. The analytic proofs also establish QP regularity, viability, global flow, bump construction and homology.
+
+The reproducibility guide lists the exact and numerical commands, package versions and validation logs. It points to the raw trajectories and code that rebuild the figures. The original archive scripts have separate rerun logs. Section~\ref{sec:k192} certifies the plotted continuous model using the actual frequency. The general result uses \eqref{eq:freq}.
+
+\bibliographystyle{plainnat}
+\bibliography{paper_a_references}
+\end{document}
